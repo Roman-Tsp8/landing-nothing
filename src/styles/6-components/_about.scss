@@ -1,0 +1,42 @@
+@use '../2-tools' as *;
+
+.c-about {
+  padding-block: 48px;
+
+  @include mq('md') {
+    padding-block: 120px 60px;
+  }
+
+  &__inner {
+    row-gap: 24px;
+  }
+
+  &__title {
+    grid-column: 1 / -1;
+
+    @include mq('md') {
+      grid-column: span 3;
+    }
+
+    @include mq('lg') {
+      grid-column: span 6;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    grid-column: 1 / -1;
+    gap: 24px;
+    font-size: 16px;
+    line-height: 1.4;
+
+    @include mq('md') {
+      grid-column: span 3;
+    }
+
+    @include mq('lg') {
+      grid-column: span 6;
+    }
+  }
+}

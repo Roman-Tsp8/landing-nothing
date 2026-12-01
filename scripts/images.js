@@ -6,7 +6,7 @@ import sharp from 'sharp';
 
 const SRC = 'images-src';
 const OUT = 'src/assets/images';
-const WIDTHS = [400, 800, 1200];
+const WIDTHS = [400, 800, 1200, 1920];
 const QUALITY = { avif: 55, webp: 78, jpg: 80 };
 
 const files = (await readdir(SRC)).filter((f) => /\.(jpe?g|png)$/i.test(f));

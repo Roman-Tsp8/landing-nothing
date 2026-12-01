@@ -1,8 +1,3 @@
-input#menu-toggle.c-nav-toggle.u-visually-hidden(
-  type="checkbox"
-  aria-label="Toggle navigation menu"
-)
-
 header#top.c-header
   .o-container.c-header__inner
     a.c-header__logo(href="#top" aria-label="Nothing home")
@@ -12,18 +7,18 @@ header#top.c-header
         span.c-header__phone-number= phone.display
         span.c-header__icon
           include ../assets/icons/Icon-Phone-call.svg
-      label.c-header__burger(for="menu-toggle" aria-label="Open menu")
+      a.c-header__burger(href="#menu" aria-label="Open menu")
         span.c-header__burger-default
           include ../assets/icons/Icon-Burger-menu.svg
         span.c-header__burger-hover
           include ../assets/icons/Icon-Burger-menu-hover.svg
 
-aside.c-nav(aria-label="Mobile and desktop navigation")
+aside#menu.c-nav(aria-label="Mobile and desktop navigation")
   .o-container.c-nav__inner
     .c-nav__top
       a.c-nav__logo(href="#top" aria-label="Nothing home")
         include ../assets/icons/Nothing-logo.svg
-      label.c-nav__close(for="menu-toggle" aria-label="Close menu")
+      a.c-nav__close(href="#top" aria-label="Close menu")
         include ../assets/icons/Icon-Close.svg
     nav.c-nav__body
       ul.c-nav__list

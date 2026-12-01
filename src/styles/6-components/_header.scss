@@ -1,7 +1,7 @@
 @use '../2-tools' as *;
 
 .c-header {
-  position: fixed;
+  position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
   z-index: 20;
@@ -93,6 +93,10 @@
     width: 24px;
     height: 24px;
     cursor: pointer;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
   }
 
   &__burger-hover {
@@ -109,8 +113,4 @@
   &__burger:hover &__burger-hover {
     opacity: 1;
   }
-}
-
-.c-nav-toggle:focus-visible ~ .c-header .c-header__burger {
-  @include focus-ring;
 }

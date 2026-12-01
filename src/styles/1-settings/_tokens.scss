@@ -1,0 +1,17 @@
+$colors: (
+  'primary': #292929,
+  'primary-pressed': #111,
+  'surface': #f8f8fa,
+  'border-hover': #d5d7de,
+  'border-btn-hover': #f0f1f4,
+  'menu-bg': #e5e6e8,
+  'white': #fff,
+  'muted': #7e7e83,
+  'error': #d93025,
+);
+$breakpoints: (
+  'md': 744px,
+  'lg': 1260px,
+);
+$font-heading: 'Space Grotesk', sans-serif;
+$font-mono: 'Space Mono', monospace;

@@ -1,0 +1,15 @@
+@use 'sass:map';
+@use '../1-settings' as *;
+
+@mixin mq($bp) {
+  $width: map.get($breakpoints, $bp);
+
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}

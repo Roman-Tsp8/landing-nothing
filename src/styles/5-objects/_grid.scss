@@ -1,0 +1,17 @@
+.o-grid {
+  --col-w: calc((100% - (var(--grid-cols) - 1) * var(--grid-gutter)) / var(--grid-cols));
+
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+
+  &--debug {
+    background-image: repeating-linear-gradient(
+      to right,
+      rgb(255 0 0 / 8%) 0,
+      rgb(255 0 0 / 8%) var(--col-w),
+      transparent var(--col-w),
+      transparent calc(var(--col-w) + var(--grid-gutter))
+    );
+  }
+}

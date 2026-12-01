@@ -7,7 +7,7 @@ import sharp from 'sharp';
 const SRC = 'images-src';
 const OUT = 'src/assets/images';
 const WIDTHS = [400, 800, 1200, 1920];
-const QUALITY = { avif: 55, webp: 78, jpg: 80 };
+const QUALITY = { avif: 72, webp: 86, jpg: 88 };
 
 const files = (await readdir(SRC)).filter((f) => /\.(jpe?g|png)$/i.test(f));
 
@@ -25,10 +25,11 @@ let after = 0;
 for (const file of files) {
   const name = basename(file, extname(file));
   const input = `${SRC}/${file}`;
+  const meta = await sharp(input).metadata();
   before += (await stat(input)).size;
 
   for (const width of WIDTHS) {
-    const image = sharp(input).resize({ width, withoutEnlargement: true });
+    const image = sharp(input).resize({ width, withoutEnlargement: false });
     const base = `${OUT}/${name}-${width}`;
 
     await image.clone().avif({ quality: QUALITY.avif }).toFile(`${base}.avif`);
@@ -39,7 +40,7 @@ for (const file of files) {
       after += (await stat(`${base}.${ext}`)).size;
     }
   }
-  console.log(`✔ ${name}`);
+  console.log(`✔ ${name} (вихідник: ${meta.width}x${meta.height})`);
 }
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;

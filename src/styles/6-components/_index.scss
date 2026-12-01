@@ -1,1 +1,12 @@
-// БЕМ-компоненти підключатимуться тут у порядку зверху вниз
+@forward 'header';
+@forward 'nav';
+@forward 'hero';
+@forward 'section-title';
+@forward 'button';
+@forward 'product-card';
+@forward 'recommended';
+@forward 'categories';
+@forward 'banner';
+@forward 'about';
+@forward 'field';
+@forward 'contacts';

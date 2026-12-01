@@ -1,0 +1,116 @@
+@use '../2-tools' as *;
+
+.c-categories {
+  padding-block: 48px 96px;
+
+  @include mq('md') {
+    padding-block: 60px 120px;
+  }
+
+  &__title {
+    margin-block-end: 48px;
+
+    @include mq('lg') {
+      margin-block-end: 56px;
+    }
+  }
+
+  &__groups {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-block-end: 40px;
+
+    @include mq('md') {
+      gap: 56px;
+      margin-block-end: 56px;
+    }
+  }
+
+  &__grid {
+    margin-block-end: 16px;
+  }
+
+  &__media {
+    grid-column: span 1;
+    height: 130px;
+    overflow: hidden;
+    background-color: var(--color-surface);
+
+    @include mq('md') {
+      height: 184px;
+    }
+
+    @include mq('lg') {
+      height: 324px;
+    }
+  }
+
+  &__group--wide-left &__media:first-child {
+    @include mq('md') {
+      grid-column: span 4;
+    }
+
+    @include mq('lg') {
+      grid-column: span 8;
+    }
+  }
+
+  &__group--wide-left &__media:last-child {
+    @include mq('md') {
+      grid-column: span 2;
+    }
+
+    @include mq('lg') {
+      grid-column: span 4;
+    }
+  }
+
+  &__group--wide-right &__media:first-child {
+    @include mq('md') {
+      grid-column: span 2;
+    }
+
+    @include mq('lg') {
+      grid-column: span 4;
+    }
+  }
+
+  &__group--wide-right &__media:last-child {
+    @include mq('md') {
+      grid-column: span 4;
+    }
+
+    @include mq('lg') {
+      grid-column: span 8;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  &__media:hover &__img {
+    transform: scale(1.04);
+  }
+
+  &__name {
+    font-size: 18px;
+    line-height: 1.4;
+
+    @include mq('md') {
+      font-size: 24px;
+    }
+  }
+
+  &__btn {
+    grid-column: 1 / -1;
+
+    @include mq('lg') {
+      grid-column: span 4;
+    }
+  }
+}

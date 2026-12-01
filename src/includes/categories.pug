@@ -1,0 +1,23 @@
+section#categories.c-categories
+  .o-container
+    h2.c-section-title.c-categories__title
+      | Browse Nothing
+      br
+      | products by category
+    .c-categories__groups
+      each cat in categories
+        article.c-categories__group(class=`c-categories__group--${cat.layout}`)
+          .o-grid.c-categories__grid
+            each img in cat.images
+              .c-categories__media
+                +picture({
+                  name: img.name,
+                  alt: img.alt,
+                  ratio: 0.56,
+                  widths: [400, 800, 1200],
+                  sizes: "(min-width: 1260px) 672px, (min-width: 744px) 388px, 130px",
+                  cls: "c-categories__img",
+                })
+          h3.c-categories__name= cat.title
+    .o-grid.c-categories__action
+      a.c-button.c-categories__btn(href="#contacts") View all

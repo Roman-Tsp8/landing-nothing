@@ -4,7 +4,7 @@
 
 ## Посилання
 
-- **Live Demo (GitHub Pages):** https://RomanTsp8.github.io/landing-nothing/
+- **Live Demo (GitHub Pages):** https://Roman-Tsp8.github.io/landing-nothing/
 - **Макет у Figma:** [Nothing — Responsive (`v2 Nothing`)](https://www.figma.com/design/ZMpmNEBMsLPHJF7GyoHu2f/Keepsake-%E2%80%94-Responsive?node-id=0-1&p=f)
 
 ## Технології та архітектура

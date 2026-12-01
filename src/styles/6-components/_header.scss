@@ -1,0 +1,116 @@
+@use '../2-tools' as *;
+
+.c-header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 20;
+  padding-block: 24px;
+
+  @include mq('md') {
+    padding-block: 36px;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+
+    svg {
+      width: 128px;
+      height: 16px;
+
+      @include mq('md') {
+        width: 152px;
+        height: 16px;
+      }
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    @include mq('md') {
+      gap: 32px;
+    }
+  }
+
+  &__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__phone-number {
+    display: none;
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    opacity: 0;
+    transform: translateX(8px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+
+    @include mq('lg') {
+      display: inline-block;
+    }
+  }
+
+  &__phone:hover &__phone-number,
+  &__phone:focus-visible &__phone-number {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  &__icon,
+  &__burger-default,
+  &__burger-hover {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+  }
+
+  &__burger {
+    position: relative;
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+  }
+
+  &__burger-hover {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  &__burger:hover &__burger-default {
+    opacity: 0;
+  }
+
+  &__burger:hover &__burger-hover {
+    opacity: 1;
+  }
+}
+
+.c-nav-toggle:focus-visible ~ .c-header .c-header__burger {
+  @include focus-ring;
+}

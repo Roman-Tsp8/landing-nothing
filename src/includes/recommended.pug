@@ -1,0 +1,18 @@
+section#recommended.c-recommended
+  .o-container
+    h2.c-section-title.c-recommended__title Recommended
+    .o-grid.c-recommended__list
+      each item in products
+        article.c-product-card.c-recommended__item
+          .c-product-card__media
+            +picture({
+              name: item.name,
+              alt: item.alt,
+              ratio: 1,
+              widths: [400, 800, 1200],
+              sizes: "(min-width: 1260px) 324px, (min-width: 744px) 600px, 280px",
+              cls: "c-product-card__img",
+            })
+          h3.c-product-card__title= item.title
+          p.c-product-card__desc= item.description
+          p.c-product-card__price= item.price

@@ -1,0 +1,33 @@
+@use '../2-tools' as *;
+
+.c-recommended {
+  padding-block: 64px 48px;
+
+  @include mq('md') {
+    padding-block: 120px 60px;
+  }
+
+  &__title {
+    margin-block-end: 48px;
+
+    @include mq('lg') {
+      margin-block-end: 56px;
+    }
+  }
+
+  &__list {
+    row-gap: 40px;
+
+    @include mq('md') {
+      row-gap: 56px;
+    }
+  }
+
+  &__item {
+    grid-column: 1 / -1;
+
+    @include mq('lg') {
+      grid-column: span 4;
+    }
+  }
+}

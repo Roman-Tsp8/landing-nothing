@@ -1,0 +1,14 @@
+@use '../2-tools' as *;
+
+.c-section-title {
+  font-size: 32px;
+  line-height: 1;
+
+  @include mq('md') {
+    font-size: 40px;
+  }
+
+  @include mq('lg') {
+    font-size: 48px;
+  }
+}

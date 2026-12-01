@@ -1,0 +1,48 @@
+@use '../2-tools' as *;
+
+.c-field {
+  width: 100%;
+
+  &__control {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 14px 16px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-primary);
+    background-color: var(--color-surface);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+
+    &::placeholder {
+      color: var(--color-muted);
+    }
+
+    &:hover {
+      border-color: var(--color-border-hover);
+    }
+
+    &:focus-visible {
+      border-color: var(--color-primary);
+      outline: none;
+    }
+
+    &:not(:placeholder-shown) {
+      border-color: var(--color-border-hover);
+    }
+
+    &:user-invalid {
+      border-color: var(--color-error);
+    }
+  }
+
+  &__control--textarea {
+    height: 148px;
+    resize: vertical;
+  }
+}
